@@ -1012,8 +1012,11 @@ registry does not set an expiration value on keys.
 
 | Parameter | Required | Description                                           |
 |-----------|----------|-------------------------------------------------------|
-| `addr`    | yes      | The address (host and port) of the Redis instance.    |
+| `addr`    | yes      | The address (host and port) of the Redis instance. With `sentinelMasterSet`, a comma-separated list of the Sentinel addresses. |
 | `password`| no       | A password used to authenticate to the Redis instance.|
+| `sentinelMasterSet` | no | The name of the master monitored by Redis Sentinel. When set, the registry asks the Sentinels at `addr` for the current master and connects to it. |
+| `sentinelusername` | no | With `sentinelMasterSet`, the username used to authenticate to the Sentinels, when they are protected by an ACL user of their own. |
+| `sentinelpassword` | no | With `sentinelMasterSet`, the password used to authenticate to the Sentinels. `username` and `password` still authenticate to the master. |
 | `db`      | no       | The name of the database to use for each connection.  |
 | `dialtimeout` | no   | The timeout for connecting to the Redis instance.     |
 | `readtimeout` | no   | The timeout for reading from the Redis instance.      |
