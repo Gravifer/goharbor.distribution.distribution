@@ -521,12 +521,21 @@ func (app *App) configureRedis(configuration *configuration.Configuration) {
 	}
 
 	if configuration.Redis.SentinelMasterSet != "" {
+		// the sentinels authenticate with their own credentials, if any:
+		// the ones of the redis instance are sent with AUTH after dialing it
+		sentinelOptions := append([]redis.DialOption{}, redisOptions...)
+		if configuration.Redis.SentinelUsername != "" {
+			sentinelOptions = append(sentinelOptions, redis.DialUsername(configuration.Redis.SentinelUsername))
+		}
+		if configuration.Redis.SentinelPassword != "" {
+			sentinelOptions = append(sentinelOptions, redis.DialPassword(configuration.Redis.SentinelPassword))
+		}
 		sntnl := &sentinel.Sentinel{
 			Addrs:      strings.Split(configuration.Redis.Addr, ","),
 			MasterName: configuration.Redis.SentinelMasterSet,
 			Dial: func(addr string) (redis.Conn, error) {
 				c, err := redis.Dial("tcp", addr,
-					redisOptions...)
+					sentinelOptions...)
 				if err != nil {
 					return nil, err
 				}

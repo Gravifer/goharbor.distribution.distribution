@@ -170,6 +170,12 @@ type Configuration struct {
 		// SentinelMasterSet specifies the the redis sentinel master set name.
 		SentinelMasterSet string `yaml:"sentinelMasterSet,omitempty"`
 
+		// SentinelUsername and SentinelPassword authenticate against the sentinels,
+		// which can be protected by an ACL user different from the redis instance's.
+		// The key names are the ones distribution v3 uses.
+		SentinelUsername string `yaml:"sentinelusername,omitempty"`
+		SentinelPassword string `yaml:"sentinelpassword,omitempty"`
+
 		// Password string to use when making a connection.
 		Password string `yaml:"password,omitempty"`
 
