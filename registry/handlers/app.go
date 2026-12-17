@@ -581,6 +581,9 @@ func (app *App) configureRedis(configuration *configuration.Configuration) {
 
 			redisAddr, err := getRedisAddr()
 			if err != nil {
+				dcontext.GetLogger(app).Errorf("error getting the redis instance address from %s: %v",
+					configuration.Redis.Addr, err)
+				done(err)
 				return nil, err
 			}
 			conn, err := redis.Dial("tcp", redisAddr,
